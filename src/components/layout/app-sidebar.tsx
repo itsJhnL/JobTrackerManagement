@@ -3,7 +3,6 @@
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BriefcaseBusiness } from "lucide-react";
 
 import {
   Sidebar,
@@ -19,6 +18,8 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
+import { BrandLogo } from "@/components/branding/brand-logo";
+import { useUiPreferences } from "@/components/ui-preferences-provider";
 import { NAV_GROUPS, isActivePath } from "@/lib/navigation";
 
 import { UserMenu, type UserMenuProps } from "./user-menu";
@@ -36,6 +37,7 @@ const BADGE_LABELS: Record<string, string> = {
 
 export function AppSidebar({ user, badges = {} }: AppSidebarProps) {
   const pathname = usePathname();
+  const { logo } = useUiPreferences();
 
   return (
     <Sidebar collapsible="icon" variant="sidebar">
@@ -44,9 +46,7 @@ export function AppSidebar({ user, badges = {} }: AppSidebarProps) {
           href="/dashboard"
           className="flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <BriefcaseBusiness className="size-3.5" />
-          </span>
+          <BrandLogo logo={logo} />
           <span className="truncate font-heading text-sm font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
             Job Tracker
           </span>

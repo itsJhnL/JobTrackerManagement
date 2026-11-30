@@ -10,8 +10,8 @@ function isPublicPath(pathname: string) {
 }
 
 /**
- * Refreshes the Supabase session cookie on every request and performs an
- * optimistic, cookie-only auth redirect. No database calls here.
+ * Refreshes the Supabase session cookie when it expires and redirects
+ * signed-out visitors. No database calls and, normally, no network calls.
  */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -35,11 +35,16 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  // Do not add code between createServerClient and getUser(): it can cause
+  // Do not add code between createServerClient and getClaims(): it can cause
   // random sign-outs because the session may not be refreshed yet.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  //
+  // getClaims() verifies the access token's signature locally against the
+  // project's public signing keys (cached in memory) and refreshes the session
+  // when it has expired. Unlike getUser() it makes no network call per request,
+  // which matters because Next.js sends a request here for every link it
+  // prefetches.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims?.sub ? data.claims : null;
 
   const { pathname } = request.nextUrl;
 

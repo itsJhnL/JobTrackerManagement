@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -55,7 +54,6 @@ function AssessmentFormInner({
   applications,
   assessment,
 }: AssessmentFormDialogProps) {
-  const router = useRouter();
   const fmt = useFormat();
   const [pending, start] = useTransition();
   const editing = !!assessment;
@@ -90,7 +88,6 @@ function AssessmentFormInner({
       }
       toast.success(editing ? "Assessment updated" : "Assessment added");
       onOpenChange(false);
-      router.refresh();
     });
   });
 

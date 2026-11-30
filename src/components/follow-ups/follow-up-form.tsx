@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -76,7 +75,6 @@ function FollowUpFormInner({
   followUp,
   defaultType,
 }: FollowUpFormDialogProps) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const editing = !!followUp;
 
@@ -112,7 +110,6 @@ function FollowUpFormInner({
       }
       toast.success(editing ? "Follow-up updated" : "Follow-up scheduled");
       onOpenChange(false);
-      router.refresh();
     });
   });
 

@@ -3,9 +3,8 @@ import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 import type { z } from "zod";
 
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, type AuthUser } from "@/lib/auth";
 import { createClient, type SupabaseServerClient } from "@/lib/supabase/server";
-import type { User } from "@supabase/supabase-js";
 
 import { getAiProvider } from "./index";
 import { AiError, type AiErrorCode, type AiProvider } from "./types";
@@ -22,7 +21,7 @@ const STATUS: Record<AiErrorCode, number> = {
 };
 
 export interface AiRouteContext {
-  user: User;
+  user: AuthUser;
   supabase: SupabaseServerClient;
   ai: AiProvider;
 }

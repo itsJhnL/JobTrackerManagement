@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -47,7 +46,6 @@ function ContactFormInner({
   contact,
   defaultCompany,
 }: ContactFormDialogProps) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const editing = !!contact;
 
@@ -78,7 +76,6 @@ function ContactFormInner({
       }
       toast.success(editing ? "Contact updated" : "Contact added");
       onOpenChange(false);
-      router.refresh();
     });
   });
 

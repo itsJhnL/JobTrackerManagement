@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { AccountSection } from "@/components/settings/account-section";
+import { AppearanceSection } from "@/components/settings/appearance-section";
+import { parseUiPreferences } from "@/lib/ui-preferences";
 import { IntegrationsSection } from "@/components/settings/integrations-section";
 import { PreferencesForm } from "@/components/settings/preferences-form";
 import { ProfileForm } from "@/components/settings/profile-form";
@@ -34,13 +36,16 @@ export default async function SettingsPage(props: PageProps<"/settings">) {
     <>
       <PageHeader
         title="Settings"
-        description="Your verified profile, defaults, and account."
+        description="Your verified profile, defaults, appearance, and account."
       />
       <SettingsTabs
         initialTab={initialTab}
         panels={{
           profile: <ProfileForm profile={profile} />,
           preferences: <PreferencesForm profile={profile} />,
+          appearance: (
+            <AppearanceSection preferences={parseUiPreferences(user.user_metadata)} />
+          ),
           integrations: (
             <IntegrationsSection
               summary={integrations}

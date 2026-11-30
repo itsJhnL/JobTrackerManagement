@@ -17,20 +17,10 @@ import { getProfile } from "@/lib/data/profiles";
 import { createClient } from "@/lib/supabase/server";
 import { parseDetailTab } from "@/lib/tabs";
 
-export async function generateMetadata(
-  props: PageProps<"/applications/[id]">,
-): Promise<Metadata> {
-  const { id } = await props.params;
-  const user = await requireUser();
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("applications")
-    .select("company_name, job_title")
-    .eq("id", id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-  return { title: data ? `${data.company_name} · ${data.job_title}` : "Application" };
-}
+// A static title here on purpose: Next.js runs metadata for every prefetched
+// link, so a database lookup in generateMetadata cost one query per job row
+// visible on a list. The real title is rendered with the page below.
+export const metadata: Metadata = { title: "Application" };
 
 export default async function ApplicationDetailPage(
   props: PageProps<"/applications/[id]">,
@@ -54,6 +44,8 @@ export default async function ApplicationDetailPage(
 
   return (
     <div className="flex flex-col gap-6">
+      {/* React hoists <title> into <head>; it replaces the static one above. */}
+      <title>{`${a.company_name} · ${a.job_title} · Job Tracker`}</title>
       <DetailHeader application={a} />
       <DetailTabs
         initialTab={initialTab}

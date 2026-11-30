@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -70,7 +69,6 @@ function InterviewFormInner({
   interview,
   defaultTimezone,
 }: InterviewFormDialogProps) {
-  const router = useRouter();
   const fmt = useFormat();
   const [pending, start] = useTransition();
   const editing = !!interview;
@@ -113,7 +111,6 @@ function InterviewFormInner({
       }
       toast.success(editing ? "Interview updated" : "Interview scheduled");
       onOpenChange(false);
-      router.refresh();
     });
   });
 

@@ -8,6 +8,7 @@
 export const SETTINGS_TABS = [
   "profile",
   "preferences",
+  "appearance",
   "integrations",
   "account",
 ] as const;

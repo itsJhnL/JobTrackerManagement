@@ -269,7 +269,6 @@ export function ApplicationsTable({
           onClear={() => table.resetRowSelection(true)}
           onDone={() => {
             table.resetRowSelection(true);
-            router.refresh();
           }}
           archived={showingArchived}
         />

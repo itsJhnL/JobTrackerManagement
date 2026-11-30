@@ -61,7 +61,6 @@ export function ApplicationRowActions({
       if (!r.ok) toast.error(r.error);
       else {
         toast.success(archived ? "Application restored" : "Application archived");
-        router.refresh();
       }
     });
 
@@ -73,7 +72,6 @@ export function ApplicationRowActions({
         toast.success("Application deleted");
         setConfirmDelete(false);
         if (afterDeleteHref) router.push(afterDeleteHref);
-        else router.refresh();
       }
     });
 
@@ -92,7 +90,13 @@ export function ApplicationRowActions({
         >
           <MoreHorizontal />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-44">
+        <DropdownMenuContent
+          align="end"
+          className="w-44"
+          // Menu clicks bubble (through the portal) to the table row, whose
+          // click opens the job; keep them inside the menu.
+          onClick={(e) => e.stopPropagation()}
+        >
           <DropdownMenuItem render={<Link href={`/applications/${id}/edit`} />}>
             <Pencil />
             Edit

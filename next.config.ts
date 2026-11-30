@@ -29,7 +29,9 @@ const nextConfig: NextConfig = {
     return [
       {
         // Never let a browser or proxy cache authenticated pages or API responses.
-        source: "/((?!_next/static|_next/image|favicon.ico).*)",
+        // The uploaded logo is excluded: it is versioned and private, so the
+        // browser may keep it (the route sets its own private, immutable header).
+        source: "/((?!_next/static|_next/image|favicon.ico|api/branding/logo).*)",
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
     ];

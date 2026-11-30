@@ -1,12 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { CalendarPlus, Plus } from "lucide-react";
 import { toast } from "sonner";
 
 import { confirmEmail } from "@/actions/integrations";
-import { celebrateHire } from "@/components/applications/hire-celebration";
+import { celebrateHire } from "@/components/celebrations/store";
 import { useFormat } from "@/components/timezone-provider";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -56,7 +55,6 @@ export function ReviewForm({
   calendarReady: boolean;
   onDone: () => void;
 }) {
-  const router = useRouter();
   const fmt = useFormat();
   const [pending, start] = useTransition();
   const x = (email.extracted ?? {}) as Partial<EmailAnalysis> & {
@@ -139,7 +137,6 @@ export function ReviewForm({
                 : "Email linked",
         );
         onDone();
-        router.refresh();
       }
     });
 

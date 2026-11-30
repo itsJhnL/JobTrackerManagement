@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -45,7 +44,6 @@ export function TemplateFormDialog(props: TemplateFormDialogProps) {
 }
 
 function TemplateFormInner({ onOpenChange, template }: TemplateFormDialogProps) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const editing = !!template;
 
@@ -74,7 +72,6 @@ function TemplateFormInner({ onOpenChange, template }: TemplateFormDialogProps) 
       }
       toast.success(editing ? "Template updated" : "Template saved");
       onOpenChange(false);
-      router.refresh();
     });
   });
 

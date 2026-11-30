@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { addDays, format } from "date-fns";
 import {
@@ -61,7 +60,6 @@ export function FollowUpActions({
   onDone,
   onEdit,
 }: FollowUpActionsProps) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const open = status === "pending" || status === "snoozed";
@@ -73,7 +71,6 @@ export function FollowUpActions({
       else {
         toast.success(success);
         onDone?.();
-        router.refresh();
       }
     });
   }

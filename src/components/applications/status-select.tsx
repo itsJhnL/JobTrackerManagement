@@ -1,11 +1,10 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useOptimistic, useTransition } from "react";
 import { toast } from "sonner";
 
 import { updateApplicationStatus } from "@/actions/applications";
-import { celebrateHire } from "@/components/applications/hire-celebration";
+import { celebrateHire } from "@/components/celebrations/store";
 import {
   Select,
   SelectContent,
@@ -31,7 +30,6 @@ interface StatusSelectProps {
 
 /** Inline status changer. Optimistic: the badge updates immediately and reverts on failure. */
 export function StatusSelect({ id, status, size = "sm", className }: StatusSelectProps) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const [optimistic, setOptimistic] = useOptimistic(status);
 
@@ -53,7 +51,6 @@ export function StatusSelect({ id, status, size = "sm", className }: StatusSelec
             // Only a saved change to Hired returns an event; a failed save never celebrates.
             if (r.data.celebrate) celebrateHire(r.data.celebrate);
             else toast.success(`Moved to ${APPLICATION_STATUS_LABELS[next]}`);
-            router.refresh();
           }
         });
       }}
@@ -75,7 +72,14 @@ export function StatusSelect({ id, status, size = "sm", className }: StatusSelec
         />
         <SelectValue />
       </SelectTrigger>
-      <SelectContent align="start" alignItemWithTrigger={false}>
+      {/* The menu renders in a portal, but React still bubbles its clicks to the
+          table row, whose click opens the job. Stop them here so choosing a
+          status changes the status and nothing else. */}
+      <SelectContent
+        align="start"
+        alignItemWithTrigger={false}
+        onClick={(e) => e.stopPropagation()}
+      >
         {APPLICATION_STATUSES.map((s) => (
           <SelectItem key={s} value={s}>
             <span

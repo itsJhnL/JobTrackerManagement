@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -43,7 +42,6 @@ export function EntityMenu({
   children,
   size = "icon-xs",
 }: EntityMenuProps) {
-  const router = useRouter();
   const [confirm, setConfirm] = useState(false);
   const [pending, start] = useTransition();
 
@@ -54,7 +52,6 @@ export function EntityMenu({
       else {
         toast.success("Deleted");
         setConfirm(false);
-        router.refresh();
       }
     });
 

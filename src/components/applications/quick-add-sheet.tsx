@@ -175,7 +175,6 @@ export function QuickAddSheet({
         },
       });
       onOpenChange(false);
-      router.refresh();
     });
   });
 

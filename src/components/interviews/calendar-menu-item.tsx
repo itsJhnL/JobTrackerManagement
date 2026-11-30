@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { CalendarPlus, CalendarSync } from "lucide-react";
 import { toast } from "sonner";
@@ -16,7 +15,6 @@ export function AddToCalendarMenuItem({
   interviewId: string;
   synced: boolean;
 }) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   return (
     <DropdownMenuItem
@@ -29,7 +27,6 @@ export function AddToCalendarMenuItem({
             toast.success(
               synced ? "Google Calendar event updated" : "Added to Google Calendar",
             );
-            router.refresh();
           }
         })
       }

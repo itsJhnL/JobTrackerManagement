@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { BellPlus, MessageSquareText, Sparkles } from "lucide-react";
 import { toast } from "sonner";
@@ -42,7 +41,6 @@ export function FollowUpTool({
   applications: PickerApplication[];
   initialApplicationId?: string;
 }) {
-  const router = useRouter();
   const [applicationId, setApplicationId] = useState<string | null>(
     initialApplicationId ?? applications[0]?.id ?? null,
   );
@@ -84,7 +82,6 @@ export function FollowUpTool({
       if (!r.ok) toast.error(r.error);
       else {
         toast.success("Follow-up scheduled with this draft attached");
-        router.refresh();
       }
     });
 

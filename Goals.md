@@ -36,6 +36,14 @@ What "done" means for this project, in priority order. When two goals conflict, 
 
 | 7 Audit round (2026-11-06) | Perf (router cache, request-scoped client), time-zone picker + consistent TZ rendering, logout hardening, employment income with PHP conversion + FX history, new statuses, Google Gmail/Calendar integration layer, Inbox review, cron | done; Google flows untested without credentials |
 
+## Known gaps (as of 2026-11-30)
+
+- Performance was measured on a local production build (Supabase round trips per page load: dashboard 87 → 16, applications 97 → 9, a status change 64 → 18). The effect of moving Vercel functions to `sin1` is not measured; check a deployed page's timing after the next deploy.
+- Each full page load still starts two background sync checks (Gmail, Calendar) that each read `integration_accounts`; they could be skipped client-side when the last sync is recent.
+- The app shell runs about 7 queries per full render (profile, search list, due follow-ups, inbox counts). They run in parallel and only on a full load or after a mutation.
+- A changed logo or celebration setting reaches other signed-in devices when their session token renews (within an hour) or at next sign-in, not instantly.
+- No database indexes were added: no query was slow enough locally to justify one, and migrations cannot be applied until the Supabase login is recovered.
+
 ## Known gaps (as of 2026-11-27)
 
 - Inbox notifications are stored in `activities.metadata` (jsonb). Unread counts filter on jsonb keys without an index; fine for one user's activity log, but a dedicated `notifications` table with indexed `read_at` is the next step if volume grows.

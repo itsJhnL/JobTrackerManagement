@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { Plus, Trash2, X } from "lucide-react";
@@ -25,7 +24,6 @@ import type { Profile } from "@/lib/data/profiles";
 import { profileSchema, type ProfileInput } from "@/lib/validations/profile";
 
 export function ProfileForm({ profile }: { profile: Profile }) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const [skillDraft, setSkillDraft] = useState("");
 
@@ -65,7 +63,6 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       if (!r.ok) toast.error(r.error);
       else {
         toast.success("Profile saved");
-        router.refresh();
       }
     });
   });

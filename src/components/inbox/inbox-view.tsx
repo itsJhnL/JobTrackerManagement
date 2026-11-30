@@ -228,7 +228,7 @@ export function InboxView({
       if (!r.ok) {
         setReadOverride(previous);
         toast.error(r.error);
-      } else router.refresh();
+      }
     });
   };
 
@@ -243,7 +243,7 @@ export function InboxView({
       if (!r.ok) {
         setReadOverride(previous);
         toast.error(r.error);
-      } else router.refresh();
+      }
     });
   };
 
@@ -261,7 +261,7 @@ export function InboxView({
           return next;
         });
         toast.error(r.error);
-      } else router.refresh();
+      }
     });
   };
 
@@ -271,7 +271,6 @@ export function InboxView({
       if (!r.ok) toast.error(r.error);
       else {
         toast.success("Moved to your Inbox");
-        router.refresh();
       }
     });
 

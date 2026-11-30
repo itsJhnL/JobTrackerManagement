@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { CalendarSearch, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
@@ -121,7 +120,6 @@ function TrackDialog({
   applications: ApplicationOption[];
   onClose: () => void;
 }) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const [choice, setChoice] = useState<string>(
     suggestion.suggestedApplicationId ?? (applications.length ? "" : NEW),
@@ -153,7 +151,6 @@ function TrackDialog({
       }
       toast.success("Interview tracked from your calendar");
       onClose();
-      router.refresh();
     });
 
   return (

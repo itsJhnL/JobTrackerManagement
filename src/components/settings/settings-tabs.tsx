@@ -8,6 +8,7 @@ import { SETTINGS_TABS, parseSettingsTab, type SettingsTab } from "@/lib/tabs";
 const LABELS: Record<SettingsTab, string> = {
   profile: "Profile",
   preferences: "Preferences",
+  appearance: "Appearance",
   integrations: "Integrations",
   account: "Account",
 };
@@ -35,9 +36,12 @@ export function SettingsTabs({
       }}
       className="gap-6"
     >
-      <TabsList variant="line" className="h-9 w-max gap-2 border-b pb-0">
+      <TabsList
+        variant="line"
+        className="h-9 w-full justify-start gap-2 overflow-x-auto border-b pb-0"
+      >
         {SETTINGS_TABS.map((t) => (
-          <TabsTrigger key={t} value={t} className="h-8 px-2 pb-2.5">
+          <TabsTrigger key={t} value={t} className="h-8 flex-none px-2 pb-2.5">
             {LABELS[t]}
           </TabsTrigger>
         ))}

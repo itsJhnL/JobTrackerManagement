@@ -80,7 +80,6 @@ export function IntegrationsSection({
       if (!r.ok) toast.error(r.error ?? "Something went wrong");
       else {
         toast.success(done(r.data));
-        router.refresh();
       }
     });
 

@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { PenLine, Save, Sparkles } from "lucide-react";
 import { toast } from "sonner";
@@ -64,7 +63,6 @@ export function WriterTool({
   applications: PickerApplication[];
   initialApplicationId?: string;
 }) {
-  const router = useRouter();
   const [applicationId, setApplicationId] = useState<string | null>(
     initialApplicationId ?? applications[0]?.id ?? null,
   );
@@ -102,7 +100,6 @@ export function WriterTool({
       if (!r.ok) toast.error(r.error);
       else {
         toast.success("Saved as the application's cover letter");
-        router.refresh();
       }
     });
 

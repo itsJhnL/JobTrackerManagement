@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { Monitor, Moon, Sun } from "lucide-react";
@@ -30,7 +29,6 @@ import { preferencesSchema, type PreferencesInput } from "@/lib/validations/prof
 const currencyOptions = CURRENCIES.map((c) => ({ value: c, label: c }));
 
 export function PreferencesForm({ profile }: { profile: Profile }) {
-  const router = useRouter();
   const [pending, start] = useTransition();
   const { theme, setTheme } = useTheme();
 
@@ -59,7 +57,6 @@ export function PreferencesForm({ profile }: { profile: Profile }) {
       if (!r.ok) toast.error(r.error);
       else {
         toast.success("Preferences saved");
-        router.refresh();
       }
     });
   });

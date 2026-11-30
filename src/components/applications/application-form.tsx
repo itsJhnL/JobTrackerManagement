@@ -8,7 +8,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { createApplication, updateApplication } from "@/actions/applications";
-import { celebrateHire } from "@/components/applications/hire-celebration";
+import { celebrateHire } from "@/components/celebrations/store";
 import type { HireEvent } from "@/lib/hire-event";
 import {
   CheckboxGroupField,

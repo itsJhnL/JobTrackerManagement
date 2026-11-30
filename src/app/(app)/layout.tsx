@@ -1,12 +1,13 @@
 import { cookies } from "next/headers";
 
-import { HireCelebration } from "@/components/applications/hire-celebration";
+import { MilestoneCelebration } from "@/components/celebrations/milestone-celebration";
 import { QuickAddProvider } from "@/components/applications/quick-add-provider";
 import { BackgroundSync } from "@/components/integrations/background-sync";
 import { AppHeader } from "@/components/layout/app-header";
 import { AppSidebar } from "@/components/layout/app-sidebar";
 import type { NotificationItem } from "@/components/layout/notifications";
 import { TimezoneProvider } from "@/components/timezone-provider";
+import { UiPreferencesProvider } from "@/components/ui-preferences-provider";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { requireUser } from "@/lib/auth";
 import { listApplicationsForSearch } from "@/lib/data/applications";
@@ -14,6 +15,7 @@ import { getInboxStatus } from "@/lib/data/integrations";
 import { listDueFollowUps } from "@/lib/data/follow-ups";
 import { getProfile } from "@/lib/data/profiles";
 import { createClient } from "@/lib/supabase/server";
+import { parseUiPreferences } from "@/lib/ui-preferences";
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await requireUser();
@@ -76,30 +78,31 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
 
   return (
     <TimezoneProvider timeZone={profile.default_timezone}>
-      <QuickAddProvider
-        defaults={{
-          currency: profile.default_currency,
-          timezone: profile.default_timezone,
-          hoursPerWeek: profile.default_hours_per_week,
-        }}
-      >
-        <SidebarProvider defaultOpen={sidebarOpen}>
-          <AppSidebar
-            user={{ email: user.email ?? profile.email, fullName: profile.full_name }}
-            badges={badges}
-          />
-          <SidebarInset className="min-w-0">
-            <AppHeader applications={searchable} notifications={notifications} />
-            <div id="content" className="flex flex-1 flex-col gap-6 p-4 md:p-6">
-              {children}
-              <BackgroundSync unread={inbox.unread} />
-              <HireCelebration
-                firstName={profile.full_name?.trim().split(/\s+/)[0] || null}
-              />
-            </div>
-          </SidebarInset>
-        </SidebarProvider>
-      </QuickAddProvider>
+      {/* Logo and celebration settings come from the session token: no query. */}
+      <UiPreferencesProvider value={parseUiPreferences(user.user_metadata)}>
+        <QuickAddProvider
+          defaults={{
+            currency: profile.default_currency,
+            timezone: profile.default_timezone,
+            hoursPerWeek: profile.default_hours_per_week,
+          }}
+        >
+          <SidebarProvider defaultOpen={sidebarOpen}>
+            <AppSidebar
+              user={{ email: user.email ?? profile.email, fullName: profile.full_name }}
+              badges={badges}
+            />
+            <SidebarInset className="min-w-0">
+              <AppHeader applications={searchable} notifications={notifications} />
+              <div id="content" className="flex flex-1 flex-col gap-6 p-4 md:p-6">
+                {children}
+                <BackgroundSync unread={inbox.unread} />
+                <MilestoneCelebration />
+              </div>
+            </SidebarInset>
+          </SidebarProvider>
+        </QuickAddProvider>
+      </UiPreferencesProvider>
     </TimezoneProvider>
   );
 }

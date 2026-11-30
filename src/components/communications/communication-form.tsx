@@ -1,7 +1,6 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -63,7 +62,6 @@ function CommunicationFormInner({
   initialMessage,
   initialSubject,
 }: CommunicationFormDialogProps) {
-  const router = useRouter();
   const fmt = useFormat();
   const [pending, start] = useTransition();
   const editing = !!communication;
@@ -103,7 +101,6 @@ function CommunicationFormInner({
       }
       toast.success(editing ? "Message updated" : "Message logged");
       onOpenChange(false);
-      router.refresh();
     });
   });
 

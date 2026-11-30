@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { Briefcase, Info, RefreshCw, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
@@ -37,7 +36,6 @@ const SOURCE_LABELS: Record<string, string> = {
 };
 
 export function IncomeOverview({ income, rates }: IncomeOverviewProps) {
-  const router = useRouter();
   const fmt = useFormat();
   const [pending, start] = useTransition();
   const cur = income.displayCurrency;
@@ -51,7 +49,6 @@ export function IncomeOverview({ income, rates }: IncomeOverviewProps) {
       else {
         toast.success(`Rates updated · ${r.data.sources.join(", ")}`);
         r.data.warnings.forEach((w) => toast.warning(w));
-        router.refresh();
       }
     });
 
